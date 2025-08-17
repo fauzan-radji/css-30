@@ -1,0 +1,159 @@
+@property --offset {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
+
+body,
+body *,
+body *::before,
+body *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100dvh;
+  width: 100dvw;
+  --padding: 30px;
+  --background: #024;
+  background-color: var(--background);
+}
+
+flag {
+  display: flex;
+  max-width: calc(100vw - var(--padding));
+  max-height: calc(66vw - var(--padding));
+  height: calc(100vh - var(--padding));
+  aspect-ratio: 3/2;
+  flex-direction: column;
+  background-color: #333;
+  position: relative;
+  overflow: hidden;
+
+  --red: red;
+  --white: white;
+
+  --wave-scale: 2;
+  --animation: waves 6s linear infinite;
+
+  --padding-vertical: 0%;
+}
+
+flag::before {
+  content: "";
+  display: block;
+  width: calc(100% * var(--wave-scale));
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(from var(--background) r g b/0.5) calc(10% + var(--offset)),
+    transparent calc(20% + var(--offset)),
+    rgb(from var(--background) r g b/0.5) calc(30% + var(--offset))
+  );
+  z-index: 2;
+  position: absolute;
+  animation: var(--animation);
+}
+
+red {
+  flex: 1;
+  background-color: var(--red);
+  position: relative;
+}
+
+white {
+  flex: 1;
+  background-color: var(--white);
+  position: relative;
+}
+
+red::before,
+white::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: calc(var(--padding-vertical) * 2);
+  left: 0;
+  background-color: var(--background);
+}
+
+red::before {
+  top: 0;
+}
+
+white::before {
+  bottom: 0;
+}
+
+wave {
+  height: 5%;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  z-index: 1;
+}
+
+wave:first-of-type {
+  --top: var(--background);
+  --bottom: var(--red);
+  top: var(--padding-vertical);
+}
+
+wave:nth-of-type(2) {
+  --top: var(--red);
+  --bottom: var(--white);
+  top: 50%;
+}
+
+wave:last-of-type {
+  --top: var(--white);
+  --bottom: var(--background);
+  bottom: var(--padding-vertical);
+}
+
+wave::before {
+  content: "";
+  display: block;
+  width: calc(100% * var(--wave-scale));
+  height: 50%;
+  background-color: var(--top);
+  background-image: radial-gradient(
+    ellipse 50% 200% at 25% 100%,
+    var(--bottom) 50%,
+    transparent 50%
+  );
+  background-size: 20% 100%;
+  background-position: calc(var(--offset) * 1.25) 0%;
+  animation: var(--animation);
+}
+
+wave::after {
+  content: "";
+  display: block;
+  width: calc(100% * var(--wave-scale));
+  height: 50%;
+  background-color: var(--bottom);
+  background-image: radial-gradient(
+    ellipse 50% 200% at 75% 0%,
+    var(--top) 50%,
+    transparent 50%
+  );
+  background-size: 20% 100%;
+  background-position: calc(var(--offset) * 1.25) 0%;
+  animation: var(--animation);
+}
+
+@keyframes waves {
+  0% {
+    --offset: 0%;
+  }
+  100% {
+    --offset: 100%;
+  }
+}
